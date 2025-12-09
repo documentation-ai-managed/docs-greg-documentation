@@ -1,0 +1,142 @@
+---
+title: Getting Started with Greg
+description: A step-by-step guide to set up your first documentation project quickly.
+---
+
+## Quickstart Overview
+
+Set up your Greg documentation project in minutes. Follow these steps to create your space, add documents, and organize content. Greg provides an intuitive interface for managing MDX-based documentation with version control and previews.
+
+<Callout kind="tip">
+  Use your brand color `#3B82F6` in custom themes for a personalized look.
+</Callout>
+
+## Create Your Documentation Space
+
+Begin by signing up and creating a new space.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the Greg dashboard and click **Create Account**. Enter your email and password.
+
+    Verify your email to unlock full features.
+  </Step>
+
+  <Step title="New Space" icon="plus">
+    From the dashboard, select **New Documentation Space**.
+
+    ```tsx
+    // Example space configuration
+    const spaceConfig = {
+      name: "My Project Docs",
+      description: "Documentation for my app",
+      brandColor: "#3B82F6"
+    };
+    ```
+  </Step>
+</Steps>
+
+## Navigate the Interface
+
+Greg's interface includes a sidebar for navigation, editor pane, and preview.
+
+<Tabs>
+  <Tab title="Editor" icon="edit-3">
+    The main editor supports MDX with live previews. Syntax highlighting works for JavaScript, TypeScript, and more.
+
+    <Image
+      src="https://via.placeholder.com/800x400/3B82F6/FFFFFF?text=Editor+Screenshot"
+      alt="Greg editor interface with MDX preview"
+      width="800"
+      height="400"
+    />
+  </Tab>
+
+  <Tab title="Sidebar" icon="sidebar">
+    Access files, settings, and publish options from the sidebar.
+
+    - **Files**: Tree view of documents
+    - **Preview**: Real-time rendering
+    - **Publish**: Deploy to custom domains
+  </Tab>
+</Tabs>
+
+## Add Your First Document
+
+Create a new MDX file directly in the interface.
+
+<CodeGroup tabs="MDX,JSON Config">
+  ```mdx
+  ---
+  title: Welcome
+  description: Your first page.
+  ---
+
+  ## Hello World
+
+  Start writing documentation here.
+  ```
+  ```json
+  {
+    "pages": [
+      {
+        "path": "/welcome",
+        "title": "Welcome"
+      }
+    ]
+  }
+  ```
+</CodeGroup>
+
+<Callout kind="success">
+  Preview changes instantly as you type. No build step required.
+</Callout>
+
+## Organize Your Project
+
+Structure your docs with folders and frontmatter.
+
+### Basic Structure
+
+```
+docs/
+├── getting-started.mdx
+├── api/
+│   └── endpoints.mdx
+└── changelog.mdx
+```
+
+<Expandable title="Advanced Organization Tips" default-open="false">
+
+Use frontmatter for SEO and navigation:
+
+```yaml
+---
+title: API Reference
+description: Complete API docs.
+sidebar: true
+order: 2
+---
+```
+
+Group related docs into folders. Greg auto-generates navigation.
+
+</Expandable>
+
+<Columns cols={3}>
+  <Card title="API Docs" icon="code" href="/docs/api">
+    Document your endpoints next.
+  </Card>
+
+  <Card title="Customization" icon="palette" href="/docs/customize">
+    Theme and configure your space.
+  </Card>
+
+  <Card title="Publishing" icon="globe" href="/docs/publish">
+    Deploy live documentation.
+  </Card>
+</Columns>
+
+## Next Steps
+
+Explore integrations with GitHub for version control. Import existing MDX files or start from templates. Your documentation space now handles previews, search, and analytics out of the box.

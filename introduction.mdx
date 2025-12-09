@@ -1,0 +1,111 @@
+---
+title: Welcome to Greg Documentation
+description: An overview of Greg Documentation, your default space for organizing and managing project documentation.
+---
+
+## Overview
+
+Greg Documentation provides you with a centralized hub to create, organize, and publish your project's documentation. You get a fully customizable space powered by MDX, enabling rich, interactive content with components like tabs, steps, and cards. Start building your docs immediately—no setup required.
+
+<Callout kind="success">
+Welcome! This space serves as your default documentation home. Customize it with your project's branding, including the primary color `#3B82F6`.
+</Callout>
+
+## Key Benefits and Features
+
+Greg Documentation streamlines your workflow with powerful tools. You benefit from version control, real-time collaboration, and seamless integration with your codebase.
+
+<Columns cols={3}>
+  <Card title="Intuitive Organization" icon="layout" href="/docs/organization">
+    Structure pages hierarchically. Use folders, tags, and search to keep everything accessible.
+  </Card>
+  <Card title="Rich Components" icon="components" href="/docs/components">
+    Embed interactive elements like `<Steps>`, `<Tabs>`, and `<CodeGroup>` directly in MDX.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="/docs/branding">
+    Apply your brand color `#3B82F6` and themes effortlessly.
+  </Card>
+</Columns>
+
+## Get Oriented Quickly
+
+Follow these steps to familiarize yourself with your documentation space.
+
+<Steps>
+  <Step title="Explore the Sidebar" icon="sidebar">
+    Navigate sections like Overview, API Reference, and Tutorials. Pin frequently used pages.
+  </Step>
+  <Step title="Search and Filter" icon="search">
+    Use the global search bar to find content instantly. Filter by tags or keywords.
+  </Step>
+  <Step title="Customize Your Space" icon="settings">
+    Update the frontmatter in `introduction.mdx` to reflect your project details.
+
+    <CodeGroup tabs="MDX,YAML">
+      ```mdx
+      ---
+      title: "Your Project Docs"
+      description: "Custom overview here."
+      ---
+      ```
+      ```yaml
+      title: Your Project Docs
+      description: Custom overview here.
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Navigation Options
+
+Choose your preferred way to browse documentation based on your needs.
+
+<Tabs>
+  <Tab title="Tree View" icon="git-branch">
+    View the full hierarchy.
+
+    ```
+    📁 Docs
+     ├── 📄 Introduction.mdx
+     ├── 📁 API
+     └── 📁 Guides
+    ```
+  </Tab>
+  <Tab title="Recent Pages" icon="clock">
+    Access your latest edits quickly. Prioritize active development areas.
+  </Tab>
+  <Tab title="Tagged Content" icon="tag">
+    Filter by labels like `api`, `tutorial`, or `feature`.
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Adhere to these guidelines to maintain consistency across your documentation.
+
+<Expandable title="Primary Color Usage" default-open="true">
+Use `#3B82F6` as your primary brand color for buttons, links, and accents. Avoid variations lighter than `#60A5FA` or darker than `#1D4ED8`.
+
+```css
+:root {
+  --brand-primary: #3B82F6;
+  --brand-primary-hover: #2563EB;
+}
+```
+
+In MDX, reference it safely as `{`\#3B82F6`}` when needed.
+</Expandable>
+
+<Callout kind="tip">
+Integrate your brand color by editing theme files. Test across light and dark modes for optimal readability.
+</Callout>
+
+```mermaid
+graph TD
+    A[Start Project] --> B[Setup Space]
+    B --> C[Add Pages]
+    C --> D[Apply Branding #3B82F6]
+    D --> E[Publish Docs]
+```
+
+This setup ensures you organize and manage all project documentation efficiently in one place. Explore further sections to dive deeper.

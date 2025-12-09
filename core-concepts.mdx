@@ -1,0 +1,160 @@
+---
+title: Core Concepts in Greg
+description: Understanding the fundamental features and capabilities of the platform.
+---
+
+## Overview
+
+Greg provides a flexible documentation platform where you create, organize, and manage project knowledge. You build structured spaces with support for Markdown and MDX, enabling rich, interactive docs. Core concepts include documentation types, tool integrations, customization, and team scalability.
+
+<Columns cols={2}>
+  <Card title="Documentation Types" icon="book-open" href="#">
+    Explore Markdown, MDX, and API reference formats.
+  </Card>
+  <Card title="Integrations" icon="link" href="#">
+    Connect with GitHub, Slack, and CI/CD pipelines.
+  </Card>
+  <Card title="Customization" icon="palette" href="#">
+    Theme your docs with CSS and components.
+  </Card>
+  <Card title="Team Scalability" icon="users" href="#">
+    Manage permissions and collaboration at scale.
+  </Card>
+</Columns>
+
+## Documentation Types and Formats
+
+Greg supports multiple formats to suit your needs. You author in Markdown for simple pages or MDX for interactive components like tabs and code groups.
+
+<Tabs>
+  <Tab title="Markdown" icon="file-text">
+    Use standard Markdown for quick docs.
+
+    ```markdown
+    # Heading
+
+    - List item
+    - Another item
+
+    `Inline code` for variables.
+    ```
+
+    Ideal for READMEs and guides.
+  </Tab>
+  <Tab title="MDX" icon="code">
+    Embed JSX components for richer experiences.
+
+    ```jsx
+    <Callout kind="info">
+      This is an interactive notice.
+    </Callout>
+    ```
+
+    Perfect for tutorials with code examples.
+  </Tab>
+  <Tab title="API Reference" icon="api">
+    Auto-generate from OpenAPI specs.
+
+    Use `<ParamField>` and `<ResponseField>` for structured docs.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start with Markdown and upgrade to MDX as your docs grow in complexity.
+</Callout>
+
+## Integration with Project Tools
+
+Connect Greg to your workflow using webhooks and APIs. Follow these steps to integrate with GitHub.
+
+<Steps>
+  <Step title="Create Webhook" icon="link">
+    In your GitHub repo settings, add a webhook pointing to `{GREG_WEBHOOK_URL}`.
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events like `push` and `pull_request`.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Push a commit and verify docs auto-update.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Trigger Greg update via API
+  await fetch('https://api.gregdocs.com/v1/spaces/{spaceId}/sync', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${GREG_API_KEY}` }
+  });
+  ```
+  ```python
+  # Trigger Greg update via API
+  import requests
+  requests.post(
+      'https://api.gregdocs.com/v1/spaces/{spaceId}/sync',
+      headers={'Authorization': f'Bearer {GREG_API_KEY}'}
+  )
+  ```
+</CodeGroup>
+
+## Customization Options
+
+Tailor your docs with themes, components, and layouts. Override defaults in a `greg.config.js` file.
+
+```javascript
+// greg.config.js
+module.exports = {
+  theme: {
+    colors: {
+      primary: '#3B82F6' // Brand blue
+    }
+  },
+  components: {
+    custom: {
+      Header: ({ children }) => <header>{children}</header>
+    }
+  }
+};
+```
+
+<Callout kind="alert">
+  Restart your Greg server after config changes for them to take effect.
+</Callout>
+
+## Scalability for Teams
+
+Greg handles teams of any size with role-based access control (RBAC). Assign roles like Viewer, Editor, or Admin.
+
+| Role     | View Docs | Edit Content | Manage Spaces | Delete Content |
+|----------|-----------|--------------|---------------|----------------|
+| Viewer   | ✅        | ❌           | ❌            | ❌             |
+| Editor   | ✅        | ✅           | ❌            | ❌             |
+| Admin    | ✅        | ✅           | ✅            | ✅             |
+
+<ExpandableGroup>
+  <Expandable title="Advanced Permissions" default-open="false">
+    Use fine-grained controls for sections.
+
+    ```yaml
+    permissions:
+      /api/*:
+        - role: editor
+          allow: read,write
+      /private/*:
+        - role: admin
+          allow: all
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Team Member] --> B[Viewer Role]
+    A --> C[Editor Role]
+    D[Admin] --> E[Full Access]
+    B --> F[Public Docs]
+    C --> G[Edit Spaces]
+    E --> H[Manage All]
+```
+
+These concepts form the foundation. Build your first space to experience Greg in action.

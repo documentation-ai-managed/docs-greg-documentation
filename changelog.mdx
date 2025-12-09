@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: History of updates and new features in Greg Documentation.
+---
+
+## Recent Releases
+
+Greg Documentation evolves rapidly. You receive new features, performance improvements, and bug fixes in regular releases. Review the latest changes below to stay current with updates.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added support for custom brand colors in themes. Set your `{brandColor}` in `greg.config.js`.
+- Introduced real-time collaboration for shared docs.
+
+## Improvements
+
+- Enhanced MDX parsing speed by 40% for large documentation sites.
+- Improved search indexing with fuzzy matching.
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks in JSX components.
+- Resolved issues with Mermaid diagram rendering on mobile.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- New `<Video>` component for embedding YouTube and self-hosted videos.
+- Tabs now support icons for better platform-specific guides.
+
+## Improvements
+
+- Optimized image loading with automatic width/height detection.
+- Better accessibility for all components with ARIA labels.
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement in documentation generator.
+- Fixed expandable sections not closing properly.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core MDX components: `<Steps>`, `<Callout>`, `<Card>`, and more.
+- Full support for Mermaid diagrams via code blocks.
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` component. Use fenced code blocks only.
+
+## Initial Setup
+
+- Basic documentation scaffolding with YAML frontmatter.
+
+</Update>
+
+<Callout kind="info">
+Check the tags on each release: `feature` for new capabilities, `bugfix` for stability, `breaking` for required migrations, and `improvement` for enhancements.
+</Callout>
+
+## Upcoming Features
+
+Stay ahead with these planned additions.
+
+<Columns cols={2}>
+  <Card title="AI-Powered Search" icon="search" href="#">
+    Semantic search across your entire documentation site.
+  </Card>
+  <Card title="Versioned Docs" icon="git-branch" href="#">
+    Publish multiple documentation versions side-by-side.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#">
+    Track popular pages and user engagement.
+  </Card>
+</Columns>
+
+## Migration Guide
+
+Upgrade smoothly with these steps. Most updates require no action, but review breaking changes.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Save your `docs/` folder and `greg.config.js`.
+  </Step>
+  <Step title="Update Package" icon="package">
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install greg-docs@latest
+```
+```bash
+yarn add greg-docs@latest
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Review Config" icon="settings">
+    Update your config for new options:
+
+````javascript
+// greg.config.js
+export default {
+  brandColor: '#3B82F6',
+  features: {
+    collaboration: true,
+    aiSearch: false
+  }
+};
+````
+  </Step>
+  <Step title="Rebuild and Deploy" icon="rocket">
+    Run `greg build` and deploy to your hosting provider.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="v1.2.0 Migration" icon="arrow-up">
+    No breaking changes. Enable collaboration in config.
+  </Tab>
+  <Tab title="v1.0.0 Migration" icon="alert-triangle">
+    Replace `<Mermaid>` components with code blocks:
+
+````jsx
+// Old (remove)
+<Mermaid>graph TD; A-->B;</Mermaid>
+
+// New
+```mermaid
+graph TD;
+  A[Client] --> B[Server];
+```
+````
+  </Tab>
+</Tabs>
+
+<Expandable title="Full Migration Notes" default-open="false">
+Consult the detailed migration docs for deprecated props like `kind={info}` (now `kind="info"`).
+</Expandable>

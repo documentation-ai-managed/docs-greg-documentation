@@ -1,0 +1,116 @@
+---
+title: Organizing Your Documentation
+description: Best practices for structuring and managing documentation in Greg.
+---
+
+## Folder and Page Hierarchies
+
+Organize your Greg documentation into logical folder structures to improve navigation and maintainability. Use nested folders for categories like `guides`, `api`, and `reference`. Each folder can contain MDX pages with YAML frontmatter for metadata.
+
+```mermaid
+graph TD
+    A[docs] --> B[guides]
+    A --> C[api]
+    A --> D[reference]
+    B --> E[quickstart.mdx]
+    B --> F[advanced.mdx]
+    C --> G[endpoints.mdx]
+```
+
+<Callout kind="tip">
+  Limit folder depth to three levels to avoid complex paths. Name folders and files in kebab-case for consistency.
+</Callout>
+
+<Steps>
+  <Step title="Create Root Folders" icon="folder">
+    In your Greg project root, add folders like `guides/`, `api/`, and `changelog/`.
+  </Step>
+  <Step title="Add Index Pages" icon="file">
+    Create `index.mdx` in each folder to serve as the landing page with links to subpages.
+  </Step>
+  <Step title="Configure Navigation" icon="settings">
+    Edit `sidebar.json` to define the hierarchy.
+  </Step>
+</Steps>
+
+## Version Control Basics
+
+Integrate Git with Greg to track changes. Commit documentation updates alongside code for a complete project history.
+
+<CodeGroup tabs="Git CLI,GitHub Desktop">
+  ```bash
+  git add docs/**/*.mdx
+  git commit -m "Update API guides: add authentication section"
+  git push origin main
+  ```
+  ```bash
+  # In GitHub Desktop: Stage all docs/ changes
+  # Commit with message: "docs: improve collaboration workflows"
+  # Push to main
+  ```
+</CodeGroup>
+
+Use branches for major updates:
+
+```
+feature/new-api-docs
+hotfix/broken-links
+```
+
+## Collaboration Workflows
+
+Tailor your workflow to your team size. Assign roles like reviewer and approver in Greg's settings.
+
+<Tabs>
+  <Tab title="Solo Developer" icon="user">
+    Commit directly to `main`. Use Greg's preview to check rendering before publishing.
+  </Tab>
+  <Tab title="Small Team (2-5)" icon="users">
+    Create pull requests. Review MDX syntax and content before merging.
+    
+    <Columns cols={2}>
+      <Card title="Reviewer Checklist" icon="check-circle" href="#">
+        - Validate links
+        - Check code examples
+      </Card>
+      <Card title="Merge Strategy" icon="git-branch" href="#">
+        Squash commits for clean history.
+      </Card>
+    </Columns>
+  </Tab>
+  <Tab title="Large Team (5+)" icon="users">
+    Use GitHub Actions for linting MDX files on PRs. Enforce approvals from two reviewers.
+    
+    <Callout kind="alert">
+      Enable Greg's conflict resolution to merge parallel edits seamlessly.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Search and Navigation Tips
+
+Enhance discoverability with these strategies.
+
+| Strategy | Benefit | Example |
+|----------|---------|---------|
+| Descriptive titles | Improves SEO and search | "API Authentication Guide" vs "Auth" |
+| Tags in frontmatter | Enables filtering | `tags: ["api", "security"]` |
+| Breadcrumbs | Quick context | Auto-generated in Greg sidebar |
+| Search keywords | Fast lookup | Add synonyms in page descriptions |
+
+<Expandable title="Advanced Navigation Setup" default-open="false">
+  Customize `nav.json` for a persistent sidebar:
+
+  ```json
+  {
+    "docs": {
+      "Getting Started": "/docs/quickstart",
+      "API Reference": "/docs/api"
+    }
+  }
+  ```
+
+  Pin frequently used pages for quick access.
+</Expandable>
+
+Follow these practices to scale your Greg documentation efficiently. Regularly audit your structure to keep it intuitive for all users.
